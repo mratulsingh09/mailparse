@@ -230,6 +230,8 @@ fn normalize_header_whitespace(tokens: Vec<HeaderToken>) -> Vec<HeaderToken> {
             }
         }
     }
+    // Flush trailing whitespace or a folded newline left after an encoded word
+    // so it is not silently dropped at the end of the header.
     if let Some(tok @ (HeaderToken::Whitespace(_) | HeaderToken::Newline(Some(_)))) = saved_token {
         result.push(tok);
     }
