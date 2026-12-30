@@ -230,6 +230,9 @@ fn normalize_header_whitespace(tokens: Vec<HeaderToken>) -> Vec<HeaderToken> {
             }
         }
     }
+    if let Some(tok @ (HeaderToken::Whitespace(_) | HeaderToken::Newline(Some(_)))) = saved_token {
+        result.push(tok);
+    }
     result
 }
 
